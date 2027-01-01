@@ -79,25 +79,6 @@
 
 更细的钩子顺序、边界情况与设计取舍见 [docs/DESIGN.md](docs/DESIGN.md)。
 
-## 测试
-
-单元测试只依赖 Node.js 内置模块（Node `>= 20`）：
-
-```powershell
-node --test
-```
-
-当前结果：**14 个测试全部通过**，覆盖消息筛选、前缀原样保留、冻结请求保护、重入去重、热更新、空白前缀和异常依赖。
-
-真实 DSH 端到端验证的步骤、可复现证据和边界见 [docs/VERIFICATION.md](docs/VERIFICATION.md)。
-
-真实的端到端验证摘要（`desktop` profile，DSH `0.4.0-rc.2`）：
-
-1. 在插件设置页输入 `【测试前缀-7f3a】 ` 并保存。
-2. 新建对话，发送：`请只回复你收到的这条用户消息最开头的方括号内容（不要解释，不要调用工具）。`
-3. 用户气泡只显示上述原文；模型思考中出现 `The user message starts with "【测试前缀-7f3a】"`，回复 `【测试前缀-7f3a】`。
-4. 落盘的 `user/message` 内容只有第 2 步的原文，没有前缀；`assistant/message` 中的思考明确读取到了前缀。
-
 ## 已知边界
 
 - **只隐藏插件预输入的前缀，不过滤模型输出。** 如果模型自己复述了前缀（如上述测试让模型复述），这段文字会正常显示在助手消息中。
@@ -114,11 +95,9 @@ node --test
 ├─ index.js                  # 宿主入口：Config、settings 接入、llm/stream 监听
 ├─ client.js                 # 客户端入口：插件设置页原生面板
 ├─ lib/prefix.js             # 纯函数：消息筛选、前缀注入、重入去重
-├─ test/prefix.test.mjs      # 14 个单元测试
 ├─ cordis.patch.yml          # DSH bundle 注册补丁
 ├─ locale/                   # 中英文插件名称与描述
 ├─ icon.svg                  # 插件图标
-├─ docs/images/              # 真实 DSH 界面截图
 ├─ docs/DESIGN.md            # 设计说明
 ├─ docs/VERIFICATION.md      # 验证记录
 ├─ CHANGELOG.md
