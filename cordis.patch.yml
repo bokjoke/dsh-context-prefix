@@ -1,0 +1,5 @@
+# Registers the context-prefix plugin row in the active DSH profile.
+# `id` is also the settings namespace used by the client config form.
+- insert:
+    - id: context-prefix
+      name: dsh-context-prefix

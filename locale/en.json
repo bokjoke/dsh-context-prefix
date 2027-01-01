@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Context Prefix",
+    "description": "Prepend a configurable prefix to user messages sent to the model, without showing it in the composer or the conversation."
+  }
+}
