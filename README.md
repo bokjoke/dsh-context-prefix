@@ -26,7 +26,7 @@
 
 测试环境：DeepSeek Harness `0.4.0-rc.2`（DSH Desktop，Windows）。
 
-## 安装到其他 DSH 环境
+## 安装到 DSH 环境
 
 需要 DSH `>= 0.4.0-rc.1`（`package.json` 的 `engines.dsh`）。
 
